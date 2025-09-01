@@ -1,0 +1,22 @@
+﻿# Visual Studio / .NET
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.log
+*.db
+*.db3
+
+# MAUI/Platform derlemeleri
+Platforms/**/bin/
+Platforms/**/obj/
+
+# Paketler/çıktılar
+*.ipa
+*.apk
+*.aab
+*.zip

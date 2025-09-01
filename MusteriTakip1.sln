@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusteriTakip1", "MusteriTakip1\MusteriTakip1.csproj", "{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F34C62E8-68FD-4E81-A2DC-52EA59BB9EDE}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FE695576-D309-4CCC-8895-E3A12B181028}
+	EndGlobalSection
+EndGlobal

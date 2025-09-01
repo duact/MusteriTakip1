@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Path: Pages/OrderFormPage.xaml -->
+<ContentPage
+    x:Class="MusteriTakip1.Pages.OrderFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Sipariş Formu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="16">
+
+            <!-- Müşteri kartı + tarih + Form No -->
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto" Padding="8,0">
+                <Frame Grid.Column="0" CornerRadius="10" HasShadow="False" Padding="12"
+                       BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#222222}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="CustomerCardTitleLabel" Text="Müşteri Bilgileri" FontAttributes="Bold" />
+                        <Label x:Name="CustomerNameLabel"  Text="-" />
+                        <Label x:Name="CustomerPhoneLabel" Text="-" />
+                        <Label x:Name="CustomerAddressLabel" Text="-" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Spacing="2">
+                    <!-- Form No (sadece Atölye’de görünür) -->
+                    <Label x:Name="FormNoCaption" Text="Form No" HorizontalTextAlignment="End" IsVisible="False" />
+                    <Label x:Name="FormNoLabel" FontAttributes="Bold" HorizontalTextAlignment="End" IsVisible="False" />
+                    <!-- Tarih -->
+                    <Label x:Name="DateCaptionLabel" Text="Tarih" HorizontalTextAlignment="End" />
+                    <Label x:Name="TodayLabel" FontAttributes="Bold" />
+                    <!-- Yazdır -->
+                    <Button x:Name="BtnPrintForm"
+                            Text="Yazdır"
+                            HeightRequest="32"
+                            Padding="10,6"
+                            Clicked="OnPrintForm" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Başlık: seçim alanı -->
+            <Label x:Name="AddItemTitleLabel" Text="urun ekle" FontAttributes="Bold" FontSize="18" Margin="0,0,0,0" />
+
+            <!-- Seçimler -->
+            <Frame CornerRadius="10" HasShadow="False" Padding="10">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*" ColumnSpacing="12" RowSpacing="6">
+
+                    <Label x:Name="RoomLabel" Grid.Row="0" Grid.Column="0" Text="Oda" VerticalTextAlignment="Center"/>
+                    <Picker x:Name="RoomPicker" Grid.Row="0" Grid.Column="1" SelectedIndexChanged="OnRoomChanged" HeightRequest="36"/>
+
+                    <Label x:Name="WindowLabel" Grid.Row="1" Grid.Column="0" Text="Cam" VerticalTextAlignment="Center"/>
+                    <Picker x:Name="WindowPicker" Grid.Row="1" Grid.Column="1" SelectedIndexChanged="OnWindowChanged" HeightRequest="36"/>
+
+                    <Label x:Name="ProductLabel" Grid.Row="2" Grid.Column="0" Text="Ürün" VerticalTextAlignment="Center"/>
+                    <Picker x:Name="ProductPicker" Grid.Row="2" Grid.Column="1" SelectedIndexChanged="OnProductChanged" HeightRequest="36"/>
+
+                    <Label x:Name="ProductNameLabel" Grid.Row="3" Grid.Column="0" Text="Ürün Adı" VerticalTextAlignment="Center"/>
+
+                    <Grid x:Name="ProductNameRow" Grid.Row="3" Grid.Column="1"
+                          ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry x:Name="ProductNameEntry"
+                               Grid.Column="0"
+                               Placeholder="örn. Tül54"
+                               TextChanged="OnFieldsChanged"
+                               HeightRequest="36"/>
+                        <Button x:Name="CatalogButton"
+                                Grid.Column="1"
+                                Text="Katalog"
+                                Clicked="OnPickFromCatalog"
+                                HeightRequest="36"
+                                Padding="10,6"/>
+                    </Grid>
+
+                    <Label x:Name="ColorLabel" Grid.Row="4" Grid.Column="0" Text="Renk" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="ProductColorEntry" Grid.Row="4" Grid.Column="1" Placeholder="örn. Krem"
+                           TextChanged="OnFieldsChanged" HeightRequest="36"/>
+
+                    <Label x:Name="UnitPriceLabel" Grid.Row="5" Grid.Column="0" Text="Birim Fiyat" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="UnitPriceEntry" Grid.Row="5" Grid.Column="1" Placeholder="örn. 40,5"
+                           Keyboard="Numeric" TextChanged="OnRecalcRequested" HeightRequest="36"/>
+
+                    <!-- Pile -->
+                    <Grid x:Name="PileRow" Grid.Row="6" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label x:Name="PileCaptionLabel" Grid.Column="0" Text="Pile" VerticalTextAlignment="Center"/>
+                        <Picker x:Name="PilePicker" Grid.Column="1" SelectedIndexChanged="OnPileChanged" HeightRequest="36"/>
+                    </Grid>
+
+                    <!-- Görünüş -->
+                    <Grid x:Name="AppearanceRow" Grid.Row="7" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="12" IsVisible="False">
+                        <Label x:Name="AppearanceCaptionLabel" Grid.Column="0" Text="Görünüş" VerticalTextAlignment="Center"/>
+                        <Picker x:Name="AppearancePicker" Grid.Column="1" SelectedIndexChanged="OnAppearanceChanged" HeightRequest="36">
+                            <Picker.Items>
+                                <x:String>Tek Parça</x:String>
+                                <x:String>Çift Parça</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+
+                    <Label x:Name="WidthLabel" Grid.Row="8" Grid.Column="0" Text="Genişlik (cm)" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="WidthEntry" Grid.Row="8" Grid.Column="1" Keyboard="Numeric"
+                           Placeholder="örn. 400,5" TextChanged="OnRecalcRequested" HeightRequest="36"/>
+
+                    <Label x:Name="HeightLabel" Grid.Row="9" Grid.Column="0" Text="Yükseklik (cm)" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="HeightEntry" Grid.Row="9" Grid.Column="1" Keyboard="Numeric"
+                           Placeholder="örn. 240,5" TextChanged="OnRecalcRequested" HeightRequest="36"/>
+
+                    <Label x:Name="QuantityLabel" Grid.Row="10" Grid.Column="0" Text="Miktar" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="QuantityEntry" Grid.Row="10" Grid.Column="1" IsReadOnly="True" HeightRequest="36"/>
+
+                    <Label x:Name="AmountLabel" Grid.Row="11" Grid.Column="0" Text="Tutar" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="AmountEntry" Grid.Row="11" Grid.Column="1" IsReadOnly="True" HeightRequest="36"/>
+
+                    <Label x:Name="ValidationSummary"
+                           Grid.Row="12" Grid.ColumnSpan="2"
+                           IsVisible="False"
+                           TextColor="#B00020"
+                           FontSize="12"
+                           Margin="0,4,0,0"
+                           LineBreakMode="WordWrap" />
+                </Grid>
+            </Frame>
+
+            <Button x:Name="AddButton" Text="Ekle" Clicked="OnAddOrUpdate" HeightRequest="36" Padding="0,6"/>
+
+            <Label x:Name="SummaryTitleLabel" Text="siparis ozeti" FontAttributes="Bold" FontSize="18" Margin="0,4,0,0" />
+
+            <CollectionView x:Name="SummaryList"
+                            SelectionMode="None"
+                            HorizontalOptions="Fill"
+                            Margin="0"
+                            ItemsLayout="VerticalList"
+                            ItemSizingStrategy="MeasureAllItems">
+
+                <CollectionView.Header>
+                    <Grid Padding="0,6,0,0"
+                          HorizontalOptions="Fill"
+                          ColumnSpacing="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="0.8*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="0.9*" />
+                            <ColumnDefinition Width="0.9*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="0.8*" />
+                            <ColumnDefinition Width="0.8*" />
+                            <ColumnDefinition Width="0.9*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="0.9*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label x:Name="HdrNo" Grid.Column="0" Text="#" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrRoom" Grid.Column="1" Text="Oda" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrWindow" Grid.Column="2" Text="Cam" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrProduct" Grid.Column="3" Text="Ürün" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrProductName" Grid.Column="4" Text="Ürün Adı" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrColor" Grid.Column="5" Text="Renk" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrUnitPrice" Grid.Column="6" Text="Birim Fiyat" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label x:Name="HdrPile" Grid.Column="7" Text="Pile" FontAttributes="Bold" FontSize="12" Margin="8,0,0,0"/>
+                        <Label x:Name="HdrAppearance" Grid.Column="8" Text="Görünüş" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HdrWidth" Grid.Column="9" Text="Genişlik" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label x:Name="HdrHeight" Grid.Column="10" Text="Yükseklik" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label x:Name="HdrQty" Grid.Column="11" Text="Miktar" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label x:Name="HdrAmount" Grid.Column="12" Text="Tutar" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label x:Name="HdrTools" Grid.Column="13" Text="Araçlar" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center"/>
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="0,3"
+                              HorizontalOptions="Fill"
+                              ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="0.8*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1.2*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="0.9*" />
+                                <ColumnDefinition Width="0.9*" />
+                                <ColumnDefinition Width="0.9*" />
+                                <ColumnDefinition Width="0.8*" />
+                                <ColumnDefinition Width="0.8*" />
+                                <ColumnDefinition Width="0.9*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="0.9*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0" Text="{Binding No}" HorizontalTextAlignment="Center" FontSize="12"/>
+
+                            <Label Grid.Column="1" Text="{Binding Room}" FontSize="12"/>
+                            <Label Grid.Column="2" Text="{Binding Window}" FontSize="12"/>
+                            <Label Grid.Column="3" Text="{Binding Product}" FontSize="12"/>
+                            <Label Grid.Column="4" Text="{Binding ProductName}" FontSize="12" LineBreakMode="TailTruncation"/>
+                            <Label Grid.Column="5" Text="{Binding Color}" FontSize="12"/>
+
+                            <Label Grid.Column="6"
+                                   Text="{Binding FormattedUnitPrice}"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Start"
+                                   LineBreakMode="NoWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsService}" Value="True">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <Label Grid.Column="7"  Text="{Binding Pile}" FontSize="12" Margin="8,0,0,0"/>
+                            <Label Grid.Column="8"  Text="{Binding Appearance}" FontSize="12"/>
+
+                            <!-- ONDALIK GÖSTERİM: biçimlenmiş string alanlar -->
+                            <Label Grid.Column="9"
+                                   Text="{Binding FormattedWidth}"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Start"
+                                   LineBreakMode="NoWrap"/>
+                            <Label Grid.Column="10"
+                                   Text="{Binding FormattedHeight}"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Start"
+                                   LineBreakMode="NoWrap"/>
+
+                            <Label Grid.Column="11"
+                                   Text="{Binding FormattedQuantity}"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Start"
+                                   LineBreakMode="NoWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsService}" Value="True">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <Label Grid.Column="12" Text="{Binding FormattedAmount}" FontSize="12" HorizontalTextAlignment="Start" LineBreakMode="NoWrap"/>
+
+                            <Grid Grid.Column="13"
+                                  ColumnDefinitions="Auto,6,Auto"
+                                  HorizontalOptions="Center" VerticalOptions="Center">
+                                <Button Grid.Column="0" Text="Düzenle"
+                                        CommandParameter="{Binding}" Clicked="OnEditItem"
+                                        FontSize="10" Padding="6,2" CornerRadius="6" />
+                                <Button Grid.Column="2" Text="Sil"
+                                        CommandParameter="{Binding}" Clicked="OnDeleteItem"
+                                        FontSize="10" Padding="6,2" CornerRadius="6" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Ray ve montaj alanı -->
+            <Label x:Name="InstallationSectionLabel" Text="ray ve montaj" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Label x:Name="InstallationChoiceCaption" Grid.Column="0" Text="Seçim" VerticalTextAlignment="Center" />
+                <Picker Grid.Column="1"
+                        x:Name="InstallationPicker"
+                        SelectedIndexChanged="OnInstallationChanged" HeightRequest="36"/>
+            </Grid>
+
+            <!-- GENEL TOPLAM -->
+            <Label x:Name="TotalsSectionLabel" Text="genel toplam" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="1*,Auto" ColumnSpacing="24">
+
+                <Grid Grid.Column="0"
+                      ColumnDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="8"
+                      HorizontalOptions="Start">
+
+                    <Label x:Name="GrandTotalLeftCaptionLabel" Grid.Row="0" Grid.Column="0" Text="Genel Toplam" />
+                    <Label Grid.Row="0" Grid.Column="1" x:Name="GrandTotalLeftLabel" FontAttributes="Bold" />
+
+                    <Label x:Name="PrepaymentCaptionLabel" Grid.Row="1" Grid.Column="0" Text="Ön Ödeme" />
+                    <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="8">
+                        <Entry x:Name="PrepaymentEntry"
+                               WidthRequest="140"
+                               Keyboard="Numeric"
+                               Placeholder="örn. 200"
+                               TextChanged="OnPrepaymentChanged" HeightRequest="36"/>
+                        <Label x:Name="PrepaymentDateLabel" FontSize="12" TextColor="#666666"/>
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="RemainingCaptionLabel" Grid.Row="2" Grid.Column="0" Text="Kalan Ödeme" />
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="RemainingAmountLabel" FontAttributes="Bold" />
+                </Grid>
+
+                <Grid Grid.Column="1"
+                      ColumnDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="8"
+                      HorizontalOptions="End">
+
+                    <Label x:Name="SubtotalCaptionLabel" Grid.Row="0" Grid.Column="0" Text="Toplam" />
+                    <Label Grid.Row="0" Grid.Column="1" x:Name="SubtotalLabel" />
+
+                    <Label x:Name="BtwCaptionLabel" Grid.Row="1" Grid.Column="0" Text="BTW" />
+                    <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="8">
+                        <Picker x:Name="BtwPicker" WidthRequest="90" SelectedIndexChanged="OnBtwChanged" HeightRequest="36">
+                            <Picker.Items>
+                                <x:String>%21</x:String>
+                                <x:String>%0</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <Label x:Name="VatAmountLabel" />
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="GrandTotalRightCaptionLabel" Grid.Row="2" Grid.Column="0" Text="Genel Toplam" FontAttributes="Bold"/>
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="GrandTotalLabel" FontAttributes="Bold"/>
+                </Grid>
+            </Grid>
+
+            <!-- Müşteri + İmza + Aksiyon butonları -->
+            <Grid ColumnDefinitions="1*,1*,1*" ColumnSpacing="16" Margin="0,12,0,8">
+
+                <Frame Grid.Column="0" Padding="12" CornerRadius="10" HasShadow="False"
+                       BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#222222}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label x:Name="CustomerFooterCaptionLabel" Text="Müşteri" FontAttributes="Bold"/>
+                        <Label x:Name="CustomerNameCopyLabel" Text="-" />
+                        <Label x:Name="SignatureCaptionLabel" Text="İmza" FontAttributes="Bold" Margin="0,8,0,0"/>
+                        <Frame HeightRequest="80" BorderColor="#888" BackgroundColor="#FFFFFF" CornerRadius="6">
+                            <Grid/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Grid.Column="1"
+                        x:Name="BtnToMeasure"
+                        Text="Ölçü Alınacak"
+                        FontSize="16"
+                        CornerRadius="10"
+                        Padding="12,8"
+                        HeightRequest="110"
+                        BackgroundColor="#FFD54F"
+                        TextColor="Black"
+                        IsVisible="False"
+                        Clicked="OnMarkToMeasure"/>
+
+                <Button Grid.Column="2"
+                        x:Name="BtnMeasured"
+                        Text="Ölçü Alındı"
+                        FontSize="16"
+                        CornerRadius="10"
+                        Padding="12,8"
+                        HeightRequest="110"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        Clicked="OnMarkMeasured"/>
+
+                <Button Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        x:Name="BtnPrintBon"
+                        Text="Bonları Yazdır"
+                        FontSize="16"
+                        CornerRadius="10"
+                        Padding="12,8"
+                        HeightRequest="110"
+                        BackgroundColor="#3F51B5"
+                        TextColor="White"
+                        IsVisible="False"
+                        Clicked="OnPrintBons"/>
+            </Grid>
+
+            <DatePicker x:Name="MeasureDatePicker" IsVisible="False" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

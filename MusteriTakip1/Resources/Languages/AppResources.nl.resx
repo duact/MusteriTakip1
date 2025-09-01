@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle">
+		<value>Bestelling Volgen</value>
+	</data>
+	<data name="Dashboard">
+		<value>Dashboard</value>
+	</data>
+	<data name="Orders">
+		<value>Bestellingen</value>
+	</data>
+	<data name="Stock">
+		<value>Voorraad</value>
+	</data>
+	<data name="Finance">
+		<value>Financiën</value>
+	</data>
+	<data name="Login">
+		<value>Inloggen</value>
+	</data>
+	<data name="NewCustomer">
+		<value>Nieuwe Klant</value>
+	</data>
+	<data name="Continue">
+		<value>Doorgaan</value>
+	</data>
+	<data name="Address">
+		<value>Adres</value>
+	</data>
+
+	<data name="StreetAndNo">
+		<value>Straat &amp; Nr</value>
+	</data>
+	<data name="City">
+		<value>Stad</value>
+	</data>
+	<data name="FetchAddress">
+		<value>Adres Ophalen</value>
+	</data>
+	<data name="Next">
+		<value>Volgende</value>
+	</data>
+	<data name="Phone">
+		<value>Telefoon (NL)</value>
+	</data>
+	<data name="Postcode">
+		<value>Postcode</value>
+	</data>
+	<data name="HouseNo">
+		<value>Huisnummer (+letter)</value>
+	</data>
+	<data name="AddressLine">
+		<value>Adresregel</value>
+	</data>
+	<data name="OrderForm">
+		<value>Bestelformulier</value>
+	</data>
+	<data name="OrderDetail">
+		<value>Bestellingsdetail</value>
+	</data>
+</root>

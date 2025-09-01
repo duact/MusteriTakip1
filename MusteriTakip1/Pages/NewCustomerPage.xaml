@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusteriTakip1.Pages.NewCustomerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:behaviors="clr-namespace:MusteriTakip1.Behaviors"
+    Title="Yeni Müşteri">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Ad / Soyad -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label x:Name="FirstNameLabel" Text="Ad" />
+                    <Entry x:Name="FirstNameEntry"
+                           Placeholder="Ad"
+                           TextChanged="OnFirstNameChanged" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Label x:Name="LastNameLabel" Text="SOYAD" />
+                    <Entry x:Name="LastNameEntry"
+                           Placeholder="SOYAD"
+                           TextChanged="OnLastNameChanged" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Telefon -->
+            <VerticalStackLayout>
+                <Label x:Name="PhoneLabel" Text="Telefon (NL)" />
+                <Entry x:Name="PhoneEntry"
+                       Keyboard="Telephone"
+                       Placeholder="06xxxxxxxx" />
+            </VerticalStackLayout>
+
+            <!-- Posta Kodu + Kapı No + Adres Getir -->
+            <Grid ColumnDefinitions="*,120" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="*,120" ColumnSpacing="12">
+                    <VerticalStackLayout>
+                        <Label x:Name="PostcodeLabel" Text="Posta Kodu" />
+                        <Entry x:Name="PostcodeEntry"
+                               Placeholder="1234 AB"
+                               MaxLength="7"
+                               IsTextPredictionEnabled="False"
+                               IsSpellCheckEnabled="False">
+                            <Entry.Behaviors>
+                                <!-- NL formatı: 3025 TN; imleç sonda kalır -->
+                                <behaviors:PostcodeFormatterBehavior />
+                            </Entry.Behaviors>
+                        </Entry>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label x:Name="HouseNoLabel" Text="Kapı No" />
+                        <Entry x:Name="HouseNoEntry"
+                               Placeholder="16a"
+                               MaxLength="8"
+                               TextChanged="OnHouseNoChanged" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button x:Name="FetchAddressButton"
+                        Grid.Row="1" Grid.ColumnSpan="2"
+                        Text="Adres Getir"
+                        Clicked="OnFetchAddress" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Opacity="0.2" />
+
+            <!-- Adres detayları -->
+            <VerticalStackLayout>
+                <Label x:Name="StreetNoLabel" Text="Sokak + No" />
+                <Entry x:Name="StreetAndNoEntry" Placeholder="Sokak 1" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label x:Name="CityLabel" Text="Şehir" />
+                    <Entry x:Name="CityEntry" Placeholder="Şehir" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Label x:Name="MunicipalityLabel" Text="Belediye (Gemeente)" />
+                    <Entry x:Name="MunicipalityEntry" Placeholder="Belediye" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Province alanı UI'dan kaldırıldı; model uyumu için gizli Entry -->
+            <VerticalStackLayout IsVisible="False" HeightRequest="0" Margin="0" Padding="0" Spacing="0">
+                <Entry x:Name="ProvinceEntry" IsVisible="False" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label x:Name="AddressLineLabel" Text="Adres Satırı" />
+                <Entry x:Name="AddressLineEntry" Placeholder="Tam adres satırı" />
+            </VerticalStackLayout>
+
+            <Button x:Name="SaveContinueButton"
+                    Text="Kaydet ve Devam"
+                    Clicked="OnSaveAndContinue" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

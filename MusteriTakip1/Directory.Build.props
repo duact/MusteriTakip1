@@ -1,0 +1,14 @@
+﻿<Project>
+	<PropertyGroup>
+		<!-- .NET SDK yerleşik analizörleri en güncel kurallarla çalışsın -->
+		<AnalysisLevel>latest</AnalysisLevel>
+		<!-- Projede null güvenliği açık kalsın -->
+		<Nullable>enable</Nullable>
+		<!-- Uyarıları hataya çevir (aşağıda istisnalarla) -->
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<!-- MAUI'de sık gürültü yapanları hata kapsamı dışına al -->
+		<WarningsNotAsErrors>$(WarningsNotAsErrors);CA1416;CS1591;SYSLIB1045;CA1848</WarningsNotAsErrors>
+		<!-- C# dili en güncel sürüm -->
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+</Project>

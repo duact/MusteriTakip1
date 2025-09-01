@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MusteriTakip1.Pages.UrunKataloguPage"
+    Title="Ürün Kataloğu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Ekle / Düzenle formu -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding FormBaslik}" FontAttributes="Bold" FontSize="18"/>
+
+                <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                    <Label Text="Ürün No" Grid.Row="0" Grid.Column="0" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="UrunNoEntry" Grid.Row="0" Grid.Column="1" Placeholder="Örn: P-0001" />
+
+                    <Label Text="Ürün Adı" Grid.Row="1" Grid.Column="0" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="UrunAdiEntry" Grid.Row="1" Grid.Column="1" Placeholder="Örn: Stor Perde"/>
+
+                    <Label Text="Renk" Grid.Row="2" Grid.Column="0" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="RenkEntry" Grid.Row="2" Grid.Column="1" Placeholder="Örn: Krem"/>
+
+                    <Label Text="Alış Fiyatı" Grid.Row="3" Grid.Column="0" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="AlisFiyatEntry" Grid.Row="3" Grid.Column="1" Placeholder="Örn: 95,50" Keyboard="Default"/>
+
+                    <Label Text="Birim Fiyatı" Grid.Row="4" Grid.Column="0" VerticalTextAlignment="Center"/>
+                    <Entry x:Name="BirimFiyatEntry" Grid.Row="4" Grid.Column="1" Placeholder="Örn: 159,00" Keyboard="Default"/>
+
+                    <Grid Grid.Row="5" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+                        <Label Text="{Binding FormDurum}" VerticalTextAlignment="Center"/>
+                        <Button Grid.Column="1" Text="Yeni" Clicked="OnNew"/>
+                        <Button Grid.Column="2" Text="Kaydet" Clicked="OnSave"/>
+                        <Button x:Name="DeleteBtn" Grid.Column="3" Text="Sil" Clicked="OnDelete" IsEnabled="False"/>
+                    </Grid>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Arama -->
+            <SearchBar x:Name="Search"
+                       Placeholder="Ürün No, Adı veya Renk ara..."
+                       TextChanged="OnSearchTextChanged" />
+
+            <!-- Tablo başlıkları (tıklanabilir sıralama) -->
+            <Grid ColumnDefinitions="120,*,120,120,120" RowDefinitions="Auto" Padding="0,8,0,6">
+                <Label Text="Ürün No"   FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByUrunNo"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Ürün Adı"  FontAttributes="Bold" Grid.Column="1">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByUrunAdi"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Renk"      FontAttributes="Bold" Grid.Column="2">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByRenk"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Alış Fiyatı"  FontAttributes="Bold" Grid.Column="3" HorizontalTextAlignment="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByAlis"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Birim Fiyatı" FontAttributes="Bold" Grid.Column="4" HorizontalTextAlignment="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByBirim"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <!-- Satırlar -->
+            <CollectionView x:Name="List"
+                            ItemsSource="{Binding ViewItems}"
+                            ItemsLayout="VerticalList"
+                            ItemSizingStrategy="MeasureFirstItem"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24" Spacing="6">
+                        <Label Text="Kayıt yok." HorizontalOptions="Center" />
+                        <Label Text="Yeni ürün ekleyebilirsiniz." FontSize="12" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="120,*,120,120,120" Padding="0,8">
+                            <Label Text="{Binding UrunNo}" />
+                            <Label Grid.Column="1" Text="{Binding UrunAdi}" />
+                            <Label Grid.Column="2" Text="{Binding Renk}" />
+                            <Label Grid.Column="3" Text="{Binding AlisFiyati, StringFormat='{}{0:C2}'}" HorizontalTextAlignment="End" />
+                            <Label Grid.Column="4" Text="{Binding BirimFiyat, StringFormat='{}{0:C2}'}" HorizontalTextAlignment="End" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

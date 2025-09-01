@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MusteriTakip1.Pages.FinanceReportPage"
+    Title="Mali Özet">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Başlık + Yıl/Ay seçimleri -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                <Label Text="Mali Özet" FontSize="22" FontAttributes="Bold" />
+                <Picker x:Name="YearPicker" Grid.Column="1" WidthRequest="120"
+                        Title="Yıl" SelectedIndexChanged="OnYearChanged"/>
+                <Picker x:Name="MonthPicker" Grid.Column="2" WidthRequest="140"
+                        Title="Ay" SelectedIndexChanged="OnMonthChanged"/>
+            </Grid>
+
+            <!-- 1) Atölye maliyetleri -->
+            <Frame Padding="12" HasShadow="False" BorderColor="#DDD" CornerRadius="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Atölye Maliyetleri" FontAttributes="Bold" />
+                    <Label x:Name="LblWorkshopCost" FontSize="20" Text="—" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2) Ön ödeme ve Kalan Bakiye -->
+            <Frame Padding="12" HasShadow="False" BorderColor="#DDD" CornerRadius="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Ön Ödeme ve Kalan Bakiye" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Ön Ödeme"/>
+                            <Label x:Name="LblPrepayment" FontSize="18" Text="—" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Kalan Bakiye"/>
+                            <Label x:Name="LblRemaining" FontSize="18" Text="—" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 3) Toplam Maliyetler ve Kâr -->
+            <Frame Padding="12" HasShadow="False" BorderColor="#DDD" CornerRadius="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Toplam Maliyetler ve Kâr" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Toplam Maliyetler"/>
+                            <Label x:Name="LblTotalCost" FontSize="18" Text="—" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Kâr"/>
+                            <Label x:Name="LblProfit" FontSize="18" Text="—" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Aylık Form Bazlı Atölye Maliyetleri -->
+            <Label Text="Atölye Maliyetleri (Aylık - Form Bazında)" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="90,120,*,140" Padding="6,0,6,6">
+                <Label Text="Form No" />
+                <Label Text="Tarih" Grid.Column="1"/>
+                <Label Text="Müşteri" Grid.Column="2"/>
+                <Label Text="Maliyet" Grid.Column="3" HorizontalTextAlignment="End"/>
+            </Grid>
+
+            <CollectionView x:Name="CvWorkshopCosts" ItemsLayout="VerticalList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="6" ColumnDefinitions="90,120,*,140" ColumnSpacing="6">
+                            <Label Text="{Binding FormNo}" />
+                            <Label Grid.Column="1" Text="{Binding DateText}" />
+                            <Label Grid.Column="2" Text="{Binding Customer}" />
+                            <Label Grid.Column="3" Text="{Binding CostText}" HorizontalTextAlignment="End"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label Text="Kayıt yok." Padding="24" HorizontalOptions="Center" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

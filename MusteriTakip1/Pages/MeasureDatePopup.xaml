@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="MusteriTakip1.Pages.MeasureDatePopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    CanBeDismissedByTappingOutsideOfPopup="False">
+
+    <Frame Padding="16" CornerRadius="12" HasShadow="True"
+           BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#222222}">
+        <VerticalStackLayout Spacing="12" WidthRequest="520">
+            <Label x:Name="LblTitle"
+                   Text="Ölçü Tarihi"
+                   FontAttributes="Bold"
+                   FontSize="18" />
+            <DatePicker x:Name="Picker" />
+
+            <Grid ColumnDefinitions="*,10,*">
+                <Button x:Name="BtnCancel"
+                        Grid.Column="0"
+                        Text="İptal"
+                        Clicked="OnCancel" />
+                <Button x:Name="BtnOk"
+                        Grid.Column="2"
+                        Text="Tamam"
+                        Clicked="OnOk" />
+            </Grid>
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

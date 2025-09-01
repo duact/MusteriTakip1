@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContentPage
+    x:Class="MusteriTakip1.Pages.DiagnosticsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Başlangıç Kontrolleri">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Başlangıç Kontrolleri"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Test sonuçlarını dinamik ekleyeceğimiz grid -->
+            <Grid x:Name="ResultsGrid"
+                  ColumnDefinitions="Auto,*"
+                  RowSpacing="8" />
+
+            <Button Text="PDOK Bağlantı Testi"
+                    HeightRequest="44"
+                    Clicked="OnPdokTestClicked" />
+
+            <Button Text="Yine de Başlat"
+                    HeightRequest="44"
+                    Clicked="OnStartAnywayClicked" />
+
+            <Button Text="Testleri Atla ve Başlat"
+                    HeightRequest="44"
+                    Clicked="OnSkipClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

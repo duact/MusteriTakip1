@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle">
+		<value>Sipariş Takip</value>
+	</data>
+	<data name="Dashboard">
+		<value>Panel</value>
+	</data>
+	<data name="Orders">
+		<value>Siparişler</value>
+	</data>
+	<data name="Stock">
+		<value>Stok</value>
+	</data>
+	<data name="Finance">
+		<value>Finans</value>
+	</data>
+	<data name="Login">
+		<value>Giriş</value>
+	</data>
+	<data name="NewCustomer">
+		<value>Yeni Müşteri</value>
+	</data>
+	<data name="Continue">
+		<value>Devam</value>
+	</data>
+	<data name="Address">
+		<value>Adres</value>
+	</data>
+
+	<data name="StreetAndNo">
+		<value>Sokak &amp; No</value>
+	</data>
+	<data name="City">
+		<value>Şehir</value>
+	</data>
+	<data name="FetchAddress">
+		<value>Adres Getir</value>
+	</data>
+	<data name="Next">
+		<value>İleri</value>
+	</data>
+	<data name="Phone">
+		<value>Telefon (NL)</value>
+	</data>
+	<data name="Postcode">
+		<value>Postcode</value>
+	</data>
+	<data name="HouseNo">
+		<value>Huisnummer (+harf)</value>
+	</data>
+	<data name="AddressLine">
+		<value>Adres satırı</value>
+	</data>
+	<data name="OrderForm">
+		<value>Sipariş Formu</value>
+	</data>
+	<data name="OrderDetail">
+		<value>Sipariş Detayı</value>
+	</data>
+</root>

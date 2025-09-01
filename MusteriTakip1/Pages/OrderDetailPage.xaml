@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusteriTakip1.Pages.OrderDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Sipariş Detayı">
+
+    <!--
+      NOT: Bu iskelet yalnızca projeyi tekrar derlenir hale getirir.
+      OrderDetailPage içine daha önce yanlışlıkla yapıştırdığın tablo/şablon kodları varsa,
+      onları bu Grid'in İÇİNE taşıyabilirsin. Kök öğeyi (ContentPage) ve xmlns satırlarını silme.
+    -->
+    <Grid Padding="12">
+        <Label Text="Sipariş detayı" />
+    </Grid>
+</ContentPage>

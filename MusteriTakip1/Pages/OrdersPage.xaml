@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MusteriTakip1.Pages.OrdersPage"
+    Title="Siparişler">
+
+    <!-- Üst: Arama + Şehir filtresi + butonlar -->
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="10">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+            <SearchBar x:Name="SearchBox"
+                       Placeholder="Müşteri adı / not ara..."
+                       SearchButtonPressed="OnSearch"
+                       TextChanged="OnSearch" />
+
+            <!-- Şehir filtresi -->
+            <Picker x:Name="CityPicker"
+                    Grid.Column="1"
+                    Title="Şehir"
+                    SelectedIndexChanged="OnCityChanged"/>
+
+            <Button x:Name="BulkSameCityButton"
+                    Grid.Column="2"
+                    Text="Aynı şehirde toplu"
+                    Clicked="OnBulkSameCity" />
+
+            <Button x:Name="AddButton"
+                    Grid.Column="3"
+                    Text="Yeni Sipariş"
+                    Clicked="OnAdd" />
+        </Grid>
+
+        <!-- Pasta grafikli alt menü -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="12"
+              Padding="0,8">
+            <!-- Pie -->
+            <GraphicsView x:Name="PieChart"
+                          WidthRequest="140"
+                          HeightRequest="140" />
+
+            <!-- Legend / filtre butonları -->
+            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                <Label x:Name="StatusSummaryLabel" Text="Durum Özeti" FontAttributes="Bold" />
+                <Label x:Name="SelectedMenuLabel"
+                       FontAttributes="Italic"
+                       FontSize="12"
+                       Text="Tümü" />
+                <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center" AlignContent="Start">
+                    <Button x:Name="BtnMeasure" Clicked="OnFilterMeasure"
+                            Padding="10,6" CornerRadius="16" FontSize="12"
+                            Margin="0,0,6,6" Text="Ölçü" />
+                    <Button x:Name="BtnWorkshop" Clicked="OnFilterWorkshop"
+                            Padding="10,6" CornerRadius="16" FontSize="12"
+                            Margin="0,0,6,6" Text="Atölye" />
+                    <Button x:Name="BtnInstall" Clicked="OnFilterInstall"
+                            Padding="10,6" CornerRadius="16" FontSize="12"
+                            Margin="0,0,6,6" Text="Montaj" />
+                    <Button x:Name="BtnDeliver" Clicked="OnFilterDeliver"
+                            Padding="10,6" CornerRadius="16" FontSize="12"
+                            Margin="0,0,6,6" Text="Teslim" />
+                    <Button x:Name="BtnDone" Clicked="OnFilterDone"
+                            Padding="10,6" CornerRadius="16" FontSize="12"
+                            Margin="0,0,6,6" Text="Tamam" />
+                </FlexLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- TABLO: Başlık + Liste -->
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+            <!-- Başlık satırı -->
+            <Grid Grid.Row="0" Padding="8,6" ColumnSpacing="8"
+                  ColumnDefinitions="40,*,100,160,140,120,80">
+                <Label Text="#" FontAttributes="Bold" />
+                <Label x:Name="ColCustomerHeader" Grid.Column="1" Text="Müşteri / Ölçüler" FontAttributes="Bold" />
+                <Label x:Name="ColFormNoHeader" Grid.Column="2" Text="Form No" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                <Label x:Name="ColCityHeader" Grid.Column="3" Text="Şehir" FontAttributes="Bold" />
+                <!-- Dinamik başlık -->
+                <Label x:Name="Col2Header"
+                       Grid.Column="4"
+                       Text="Ölçü Tarihi"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" />
+                <Label x:Name="ColRemainingHeader" Grid.Column="5" Text="Kalan Ödeme" FontAttributes="Bold" HorizontalTextAlignment="End" />
+                <Label x:Name="ColActionHeader" Grid.Column="6" Text="İşlem" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            </Grid>
+
+            <!-- Liste -->
+            <CollectionView Grid.Row="1"
+                            x:Name="OrdersList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelect"
+                            ItemsLayout="VerticalList"
+                            HorizontalOptions="Fill">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24" Spacing="8">
+                        <Label Text="Liste boş." HorizontalOptions="Center" />
+                        <Label Text="Yeni Sipariş ile ekleyebilirsiniz." HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

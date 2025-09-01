@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MusteriTakip1.Pages.MainMenuPage"
+    Title="Ana Menü">
+
+    <!-- Arka plan -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F7F8FF" Offset="0.0" />
+            <GradientStop Color="#EEF0FF" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <!-- Modern menü butonu stili -->
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#6942B8" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="HeightRequest" Value="56" />
+            <Setter Property="Padding" Value="18,10" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Radius="12" Opacity="0.35" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <Setter.Value>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#7552C4" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#5B39AC" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#B8A8E6" />
+                                    <Setter Property="TextColor" Value="#FFFFFF" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Başlık etiketi stili -->
+        <Style x:Key="HeaderStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#2B2D42" />
+        </Style>
+
+        <!-- Bölüm kartı -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="20" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#FFFFFF" Offset="0.0" />
+                        <GradientStop Color="#F4F5FF" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Radius="18" Opacity="0.18" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Düzen -->
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <!-- Başlık -->
+        <Label x:Name="HeaderLabel"
+               Text="Ana Menü"
+               Style="{StaticResource HeaderStyle}"
+               Margin="4,0,4,12" />
+
+        <!-- Menü kartı -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <VerticalStackLayout Spacing="14">
+                <Button x:Name="NewCustomerButton"
+                        Text="Yeni Müşteri"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnNewCustomer" />
+
+                <Button x:Name="OrdersButton"
+                        Text="Siparişler"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnOrders" />
+
+                <Button x:Name="StockButton"
+                        Text="Stok &amp; Katalog"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnStock" />
+
+                <Button x:Name="FinanceButton"
+                        Text="Mali Özet"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnFinance" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

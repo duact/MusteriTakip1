@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>LSRequiresIPhoneOS</key>
+		<true/>
+
+		<!-- Konum açıklaması (Uygulama açıkken konum) -->
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Adres bulma ve harita özellikleri için konum izni gerekiyor.</string>
+
+		<!-- Not: iOS'ta bildirimler için Info.plist açıklama anahtarı gerekmiyor.
+         Bildirim izni, uygulama içinde UNUserNotificationCenter ile istenir. -->
+	</dict>
+</plist>

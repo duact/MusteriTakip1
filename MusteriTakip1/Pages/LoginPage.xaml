@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MusteriTakip1.Pages.LoginPage"
+    Title="Giriş">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFFF" Offset="0.0" />
+            <GradientStop Color="#F6F0FF" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ÜST: Başlık -->
+        <VerticalStackLayout Grid.Row="0" Padding="24,24,24,0" Spacing="4">
+            <Label x:Name="TitleLabel" Text="Giriş" FontSize="32" FontAttributes="Bold" />
+            <Label x:Name="SubtitleLabel" Text="Kullanıcı Girişi" FontSize="18" Opacity="0.7" />
+        </VerticalStackLayout>
+
+        <!-- ORTA: Kart -->
+        <ScrollView Grid.Row="1">
+            <Grid Padding="24">
+                <Frame HasShadow="True" Padding="20" CornerRadius="18" BorderColor="#E5E0F2" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- Kullanıcı adı -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label x:Name="UsernameLabel" Text="Kullanıcı adı" FontAttributes="Bold" Opacity="0.75" />
+                            <Border StrokeThickness="1" Stroke="#E2E2E2" StrokeShape="RoundRectangle 14">
+                                <Entry x:Name="UserEntry"
+                                       Margin="12,8"
+                                       Placeholder="kullanici@ornek"
+                                       ClearButtonVisibility="WhileEditing" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Şifre -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label x:Name="PasswordLabel" Text="Şifre" FontAttributes="Bold" Opacity="0.75" />
+                            <Border StrokeThickness="1" Stroke="#E2E2E2" StrokeShape="RoundRectangle 14">
+                                <Entry x:Name="PassEntry"
+                                       Margin="12,8"
+                                       Placeholder="••••••••"
+                                       IsPassword="True" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Giriş butonu -->
+                        <Button x:Name="LoginButton"
+                                Text="Giriş Yap"
+                                HeightRequest="52"
+                                FontSize="16"
+                                CornerRadius="14"
+                                Padding="18,10"
+                                Clicked="OnLogin">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#7B5FC8" Offset="0.0" />
+                                    <GradientStop Color="#8F6FE2" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+        </ScrollView>
+
+        <!-- ALT: Dil butonları -->
+        <Grid Grid.Row="2" Padding="24,0,24,24">
+            <VerticalStackLayout Spacing="10">
+                <Label x:Name="LanguageCaptionLabel" Text="Dil / Taal / Language" Opacity="0.7" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Button Text="Türkçe"
+                            AutomationId="btnTr"
+                            CornerRadius="14"
+                            HeightRequest="44"
+                            Clicked="OnLanguageButtonClicked"
+                            CommandParameter="tr-TR"
+                            Grid.Column="0" />
+                    <Button Text="Nederlands"
+                            AutomationId="btnNl"
+                            CornerRadius="14"
+                            HeightRequest="44"
+                            Clicked="OnLanguageButtonClicked"
+                            CommandParameter="nl-NL"
+                            Grid.Column="1" />
+                    <Button Text="English"
+                            AutomationId="btnEn"
+                            CornerRadius="14"
+                            HeightRequest="44"
+                            Clicked="OnLanguageButtonClicked"
+                            CommandParameter="en-US"
+                            Grid.Column="2" />
+                </Grid>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>
